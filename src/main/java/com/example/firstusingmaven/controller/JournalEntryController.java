@@ -9,9 +9,9 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/journal")
-public class JournalEntryController {
+public class JournalEntryController  {
 
-    private Map<Long, journalEntry> journalEntries = new HashMap<>();
+    private final Map<Long, journalEntry> journalEntries = new HashMap<>();
 
     @GetMapping()
     public List<journalEntry> getAll() {
