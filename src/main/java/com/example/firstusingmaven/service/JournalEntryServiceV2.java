@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class JournalEntryServiceV2 {
@@ -21,8 +22,8 @@ public class JournalEntryServiceV2 {
         return journalEntryRepository.findAll();
     }
 
-    public journalEntryV2 getById(String id) {
-        return journalEntryRepository.findById(id).orElse(null);
+    public Optional<journalEntryV2> getById(String id) {
+        return journalEntryRepository.findById(id);
     }
 
     public void deleteById(String id) {

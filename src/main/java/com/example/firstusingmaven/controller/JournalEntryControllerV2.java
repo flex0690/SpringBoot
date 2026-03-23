@@ -3,13 +3,11 @@ import com.example.firstusingmaven.entity.journalEntry;
 import com.example.firstusingmaven.entity.journalEntryV2;
 import com.example.firstusingmaven.service.JournalEntryServiceV2;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RestController
 @RequestMapping("/V2/journal")
@@ -27,14 +25,19 @@ public class JournalEntryControllerV2 {
     }
 
     @PostMapping()
-    public Boolean createJournalEntry(@RequestBody journalEntryV2 journalEntry) {
-        journalEntryServiceV2.saveEntry(journalEntry);
-        return true;
+    public ResponseEntity<journalEntryV2> createJournalEntry(@RequestBody journalEntryV2 journalEntry) {
+        try {
+            journalEntryServiceV2.saveEntry(journalEntry);
+            return new ResponseEntity<>(journalEntry, HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
     }
 
     @GetMapping("id/{myId}")
-    public journalEntryV2 getJournalEntryById(@PathVariable String myId) {
-        return journalEntryServiceV2.getById(myId);
+    public ResponseEntity<journalEntryV2> getJournalEntryById(@PathVariable String myId) {
+        Optional<journalEntryV2> journalEntryById =  journalEntryServiceV2.getById(myId);
+        return journalEntryById.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("id/{myId}")
